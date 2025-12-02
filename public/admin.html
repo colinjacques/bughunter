@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>BugHunter Admin</title>
+		<link rel="stylesheet" href="/styles.css">
+		<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
+	</head>
+	<body>
+		<header class="app-header">
+			<div class="brand">
+				<div class="brand-mark">🛠️</div>
+				<div class="brand-text">
+					<h1>BugHunter Admin</h1>
+					<p class="subtitle">Manage URLs and Bugs</p>
+				</div>
+			</div>
+			<div class="userbox">
+				<a class="bookmarklet-btn" href="/">← Back to App</a>
+			</div>
+		</header>
+
+		<main class="layout">
+			<section class="content" style="grid-column: 1 / -1;">
+				<div class="card">
+					<h3>Import URLs CSV</h3>
+					<p class="muted">CSV with columns: users,url (header optional). Users can be a comma-separated list in quotes.</p>
+					<input id="csv-input" type="file" accept=".csv,text/csv" />
+					<div class="row" style="margin-top: 8px;">
+						<button id="import-btn">Import CSV</button>
+						<span id="import-result" class="muted"></span>
+					</div>
+				</div>
+
+				<div class="card">
+					<div style="display:flex; justify-content: space-between; align-items: center;">
+						<h3>All Bugs</h3>
+						<div>
+							<a id="export-csv" class="bookmarklet-btn" href="/api/bugs?format=csv" download>Export CSV</a>
+						</div>
+					</div>
+					<div style="overflow:auto;">
+						<table id="bugs-table" style="width: 100%; border-collapse: collapse;">
+							<thead>
+								<tr>
+									<th style="text-align:left; padding: 8px; border-bottom: 1px solid var(--border);">When</th>
+									<th style="text-align:left; padding: 8px; border-bottom: 1px solid var(--border);">URL</th>
+									<th style="text-align:left; padding: 8px; border-bottom: 1px solid var(--border);">User</th>
+									<th style="text-align:left; padding: 8px; border-bottom: 1px solid var(--border);">Category</th>
+									<th style="text-align:left; padding: 8px; border-bottom: 1px solid var(--border);">Severity</th>
+									<th style="text-align:left; padding: 8px; border-bottom: 1px solid var(--border);">Points</th>
+									<th style="text-align:left; padding: 8px; border-bottom: 1px solid var(--border);">Description</th>
+									<th style="text-align:left; padding: 8px; border-bottom: 1px solid var(--border);">Actions</th>
+								</tr>
+							</thead>
+							<tbody></tbody>
+						</table>
+					</div>
+				</div>
+
+				<div class="card">
+					<div style="display:flex; justify-content: space-between; align-items: center;">
+						<h3>URLs Audit Overview</h3>
+						<div style="display:flex; gap:8px;">
+							<button id="reset-all-btn" class="ghost">Reset All</button>
+							<button id="delete-all-btn" class="ghost" style="color: var(--danger); border-color: var(--danger);">Delete All</button>
+						</div>
+					</div>
+					<div style="overflow:auto;">
+						<table id="urls-table" style="width: 100%; border-collapse: collapse;">
+							<thead>
+								<tr>
+									<th style="text-align:left; padding: 8px; border-bottom: 1px solid var(--border);">URL</th>
+									<th style="text-align:left; padding: 8px; border-bottom: 1px solid var(--border);">Assigned To</th>
+									<th style="text-align:left; padding: 8px; border-bottom: 1px solid var(--border);">Status</th>
+									<th style="text-align:left; padding: 8px; border-bottom: 1px solid var(--border);">Bugs</th>
+									<th style="text-align:left; padding: 8px; border-bottom: 1px solid var(--border);">Last Audited</th>
+									<th style="text-align:left; padding: 8px; border-bottom: 1px solid var(--border);">Last Audited By</th>
+									<th style="text-align:left; padding: 8px; border-bottom: 1px solid var(--border);">Updated</th>
+									<th style="text-align:left; padding: 8px; border-bottom: 1px solid var(--border);">Actions</th>
+								</tr>
+							</thead>
+							<tbody></tbody>
+						</table>
+					</div>
+				</div>
+
+				<div class="card">
+					<div style="display:flex; justify-content: space-between; align-items: center;">
+						<h3>Users</h3>
+					</div>
+					<div style="overflow:auto;">
+						<table id="users-table" style="width: 100%; border-collapse: collapse;">
+							<thead>
+								<tr>
+									<th style="text-align:left; padding: 8px; border-bottom: 1px solid var(--border);">Username</th>
+									<th style="text-align:left; padding: 8px; border-bottom: 1px solid var(--border);">Points</th>
+									<th style="text-align:left; padding: 8px; border-bottom: 1px solid var(--border);">Bugs Reported</th>
+									<th style="text-align:left; padding: 8px; border-bottom: 1px solid var(--border);">Last Seen</th>
+									<th style="text-align:left; padding: 8px; border-bottom: 1px solid var(--border);">Actions</th>
+								</tr>
+							</thead>
+							<tbody></tbody>
+						</table>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer class="app-footer">
+			<img class="footer-logo" src="https://www.rossvideo.com/wp-content/uploads/2023/06/ross-video-logo_white_R_2023.svg" alt="Ross Video logo" />
+		</footer>
+		<script src="/admin.js"></script>
+	</body>
+	</html>
+
+

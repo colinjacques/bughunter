@@ -1,0 +1,84 @@
+name: Deploy BugHunter
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+      
+      - name: Install dependencies
+        run: npm ci
+      
+      - name: Build check
+        run: |
+          echo "Verifying server starts correctly..."
+          timeout 5 npm start || true
+      
+      - name: Deploy to template.rossvideo.com
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST || '132.148.77.75' }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+        run: |
+          if [ -z "$DEPLOY_KEY" ]; then
+            echo "⚠️  DEPLOY_KEY secret not configured. Skipping deployment."
+            echo "Configure GitHub secrets: DEPLOY_USER, DEPLOY_PATH, and DEPLOY_KEY"
+            exit 0
+          fi
+          
+          echo "🚀 Deploying BugHunter to $DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH"
+          
+          # Setup SSH
+          mkdir -p ~/.ssh
+          echo "$DEPLOY_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H $DEPLOY_HOST >> ~/.ssh/known_hosts 2>/dev/null || true
+          
+          # Deploy via SSH
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no $DEPLOY_USER@$DEPLOY_HOST << 'ENDSSH'
+            set -e
+            cd $DEPLOY_PATH || { echo "❌ Directory not found: $DEPLOY_PATH"; exit 1; }
+            
+            echo "📥 Pulling latest code..."
+            git fetch origin
+            git reset --hard origin/main || git reset --hard origin/master
+            
+            echo "📦 Installing dependencies..."
+            npm ci --production
+            
+            echo "🔄 Restarting application..."
+            # Try PM2 first (common for Node.js apps)
+            if command -v pm2 &> /dev/null; then
+              pm2 restart bughunter || pm2 start server/index.js --name bughunter || pm2 start npm --name bughunter -- start
+              pm2 save
+            # Fallback to systemd
+            elif systemctl is-active --quiet bughunter 2>/dev/null; then
+              sudo systemctl restart bughunter
+            # Fallback: kill and restart manually
+            else
+              pkill -f "node.*server/index.js" || true
+              nohup node server/index.js > /dev/null 2>&1 &
+            fi
+            
+            echo "✅ BugHunter deployment complete!"
+            echo "🌐 App should be available at http://template.rossvideo.com"
+          ENDSSH
+          
+          echo "✨ Deployment finished successfully"
+

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>BugHunter</title>
+		<link rel="stylesheet" href="/styles.css">
+		<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
+	</head>
+	<body>
+		<div id="username-modal" class="modal-backdrop hidden">
+			<div class="modal">
+				<h2>Welcome to BugHunter</h2>
+				<p>Enter a username to start QA and earn points.</p>
+				<div class="form-row">
+					<input id="username-input" type="text" placeholder="Your username" autocomplete="off" />
+				</div>
+				<div class="form-row">
+					<button id="save-username-btn" class="primary">Let’s Hunt</button>
+				</div>
+			</div>
+		</div>
+
+		<header class="app-header">
+			<div class="brand">
+				<div class="brand-mark">🪲</div>
+				<div class="brand-text">
+					<h1>BugHunter</h1>
+					<p class="subtitle">QA, gamified.</p>
+				</div>
+			</div>
+			<div class="userbox">
+				<span id="current-user"></span>
+				<button id="change-user-btn" class="ghost">Change</button>
+			</div>
+		</header>
+
+		<main class="layout">
+			<aside class="sidebar">
+				<h3>Leaderboard</h3>
+				<ol id="leaderboard"></ol>
+			</aside>
+			<section class="content">
+				<div class="card controls">
+					<div class="row">
+						<button id="get-url-btn" class="accent">Get a URL</button>
+						<button id="all-clean-btn" class="ghost hidden">No bugs? All clean</button>
+						<button id="custom-url-btn" class="ghost">Submit a bug from any page</button>
+						<div id="current-url-box" class="current-url hidden">
+							<span id="current-url-title"></span>
+							<a id="current-url-link" href="#" target="_blank" rel="noopener">Open URL</a>
+						</div>
+					</div>
+					<div class="steps">
+						<h4>Checklist</h4>
+						<ol>
+							<li>
+								Check links (look for broken links).
+								<span class="hint">Use the bookmarklet below to highlight links.</span>
+							</li>
+							<li>Check content (out-of-date info?).</li>
+							<li>Layout & formatting (broken components, missing media, visual issues).</li>
+						</ol>
+					</div>
+					<div class="bookmarklet">
+						<h4>Link Highlighter Bookmarklet</h4>
+						<p>Drag this to your bookmarks bar. When on a page, click it to highlight links.</p>
+						<a id="bookmarklet" class="bookmarklet-btn" href="#">BugHunter: Highlight Links</a>
+					</div>
+				</div>
+
+				<div class="card bug-form hidden">
+					<h3>Submit a Bug from <a id="bug-form-link" href="#" target="_blank" rel="noopener"></a></h3>
+					<div class="form-grid">
+						<label>
+							<span>Category</span>
+							<select id="bug-category">
+								<option value="links">Links</option>
+								<option value="content">Content</option>
+								<option value="layout">Layout & Formatting</option>
+							</select>
+						</label>
+						<label>
+							<span>Severity</span>
+							<select id="bug-severity">
+								<option value="low">Low</option>
+								<option value="medium" selected>Medium</option>
+								<option value="high">High</option>
+							</select>
+						</label>
+					</div>
+					<label class="full">
+						<span>Description</span>
+						<textarea id="bug-description" rows="4" placeholder="Describe the issue and where you saw it."></textarea>
+					</label>
+					<div class="row">
+						<button id="submit-bug-btn" class="primary">Submit Bug</button>
+						<span id="submit-result" class="muted"></span>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<canvas id="confetti"></canvas>
+		<footer class="app-footer">
+			<img class="footer-logo" src="https://www.rossvideo.com/wp-content/uploads/2023/06/ross-video-logo_white_R_2023.svg" alt="Ross Video logo" />
+		</footer>
+		<script src="/app.js"></script>
+	</body>
+</html>
+
