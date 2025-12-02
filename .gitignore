@@ -1,6 +1,7 @@
 # Dependencies
 node_modules/
 package-lock.json
+.npm-cache/
 
 # Data files (user-generated content)
 data/*.json
